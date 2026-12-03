@@ -1,6 +1,5 @@
 import sys
 from typing import Any
-import pytest
 
 
 # Fake the fastmcp module so resource_utils doesn't crash on import

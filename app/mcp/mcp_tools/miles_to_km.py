@@ -1,10 +1,10 @@
 import math
 import time
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from app.core.exceptions import ValidationError
+from app.core.exceptions import APIException, ValidationError
 from app.mcp.mcp_tools.conversion import miles_to_kilometers_converter
 
 router = APIRouter(prefix="", tags=["unit-conversion"])
@@ -83,10 +83,8 @@ def miles_to_kilometers(
             operation="convert_miles_to_kilometers",
             audited_at=time.time(),
         )
-    except ValidationError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except (ValidationError, ValueError) as exc:
+        raise APIException(400, str(exc)) from exc
 
 
 TOOL_DEFINITION = [
